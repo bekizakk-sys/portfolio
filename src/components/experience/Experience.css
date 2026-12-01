@@ -1,0 +1,226 @@
+/* ========================================
+   GLOBAL INTERACTIVE EXPERIENCE
+======================================== */
+
+.experience-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 8000;
+
+    pointer-events: none;
+}
+
+/* ========================================
+     SCROLL PROGRESS
+  ======================================== */
+
+.experience-progress-track {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background: rgba(136, 76, 254, 0.08);
+}
+
+.experience-progress-fill {
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(90deg,
+            var(--purple-dark),
+            var(--purple),
+            var(--purple-light));
+
+    transform: scaleX(0);
+    transform-origin: left center;
+
+    box-shadow: 0 0 15px var(--purple);
+}
+
+/* ========================================
+     SCROLL PERCENTAGE
+  ======================================== */
+
+.experience-scroll-percentage {
+    position: fixed;
+
+    right: 12px;
+    bottom: 40px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 13px 8px;
+
+    border: 1px solid rgba(232, 220, 196, 0.12);
+    border-radius: 100px;
+
+    background: rgba(13, 33, 22, 0.75);
+    color: var(--sand);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+.experience-scroll-percentage>span {
+    writing-mode: vertical-rl;
+
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+
+    color: var(--text-secondary);
+}
+
+.experience-scroll-percentage strong {
+    font-family: var(--font-heading);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+     CUSTOM CURSOR
+  ======================================== */
+
+.experience-cursor,
+.experience-cursor-dot {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    display: none;
+
+    border-radius: 50%;
+
+    opacity: 0;
+
+    pointer-events: none;
+    will-change: transform;
+}
+
+.experience-cursor {
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid var(--purple-light);
+
+    background: rgba(136, 76, 254, 0.04);
+
+    transition:
+        width 0.4s var(--ease-out),
+        height 0.4s var(--ease-out),
+        background 0.4s,
+        border-color 0.4s,
+        opacity 0.2s;
+}
+
+.experience-cursor-dot {
+    width: 5px;
+    height: 5px;
+
+    background: var(--purple-light);
+
+    box-shadow: 0 0 10px var(--purple);
+
+    transition: opacity 0.2s;
+}
+
+.cursor-visible {
+    opacity: 1;
+}
+
+/* ========================================
+     INTERACTIVE ELEMENT CURSOR
+  ======================================== */
+
+.experience-cursor.cursor-interactive {
+    width: 58px;
+    height: 58px;
+
+    background: rgba(136, 76, 254, 0.15);
+
+    border-color: var(--purple);
+}
+
+.experience-cursor.cursor-project {
+    width: 82px;
+    height: 82px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--purple);
+
+    border-color: var(--purple-light);
+
+    box-shadow: 0 0 30px rgba(136, 76, 254, 0.35);
+}
+
+.experience-cursor.cursor-project::after {
+    content: attr(data-label);
+
+    font-family: var(--font-body);
+
+    color: var(--white);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 0.15em;
+}
+
+.experience-cursor.cursor-pressed {
+    width: 25px;
+    height: 25px;
+}
+
+.experience-cursor.cursor-input,
+.experience-cursor-dot.cursor-dot-hidden {
+    opacity: 0;
+}
+
+/* ========================================
+     DESKTOP ONLY
+  ======================================== */
+
+@media (pointer: fine) and (hover: hover) {
+
+    .experience-cursor,
+    .experience-cursor-dot {
+        display: block;
+    }
+}
+
+@media (max-width: 850px) {
+    .experience-scroll-percentage {
+        display: none;
+    }
+
+    .experience-progress-track {
+        height: 2px;
+    }
+}
+
+/* ========================================
+     REDUCED MOTION
+  ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .experience-cursor,
+    .experience-cursor-dot,
+    .experience-scroll-percentage {
+        display: none !important;
+    }
+}

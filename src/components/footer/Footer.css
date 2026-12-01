@@ -1,0 +1,343 @@
+/* ========================================
+   FOOTER
+======================================== */
+
+.footer {
+    position: relative;
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding-top: clamp(50px, 7vw, 95px);
+    padding-bottom: 25px;
+
+    background: var(--sand);
+    color: var(--forest-dark);
+}
+
+.footer-texture {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: radial-gradient(rgba(25, 61, 40, 0.07) 0.6px,
+            transparent 0.8px);
+
+    background-size: 6px 6px;
+
+    pointer-events: none;
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 1600px;
+
+    padding-inline: var(--page-padding);
+    margin-inline: auto;
+}
+
+/* ========================================
+     FOOTER TOP LAYOUT
+  ======================================== */
+
+.footer-top {
+    display: grid;
+
+    grid-template-columns:
+        1.5fr 0.8fr 0.7fr 0.5fr;
+
+    align-items: start;
+
+    gap: 40px;
+}
+
+/* ========================================
+     BRAND IDENTITY
+  ======================================== */
+
+.footer-logo {
+    display: inline-block;
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(60px, 8vw, 110px);
+    font-weight: 700;
+
+    line-height: 0.9;
+    letter-spacing: -0.12em;
+
+    transition: transform 0.5s var(--ease-out);
+}
+
+.footer-logo span {
+    color: var(--purple-dark);
+}
+
+.footer-logo:hover {
+    transform: rotate(-5deg);
+}
+
+.footer-identity p {
+    margin-top: 23px;
+
+    font-size: 12px;
+    line-height: 1.9;
+
+    color: #405747;
+}
+
+.footer-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 20px;
+
+    color: var(--forest);
+
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.footer-status>span {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #56834e;
+}
+
+/* ========================================
+     FOOTER LINKS
+  ======================================== */
+
+.footer-small-label {
+    display: block;
+
+    color: #52634f;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+}
+
+.footer-navigation nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.footer-socials {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-socials>.footer-small-label {
+    margin-bottom: 8px;
+}
+
+.footer-navigation nav>a,
+.footer-socials>a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: fit-content;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: color 0.3s;
+}
+
+.footer-navigation nav>a>span,
+.footer-socials>a>span {
+    color: var(--purple-dark);
+
+    opacity: 0;
+    transform: translate(-4px, 4px);
+
+    transition:
+        transform 0.4s var(--ease-out),
+        opacity 0.3s;
+}
+
+.footer-navigation nav>a:hover,
+.footer-socials>a:hover {
+    color: var(--purple-dark);
+}
+
+.footer-navigation nav>a:hover>span,
+.footer-socials>a:hover>span,
+.footer-navigation nav>a:focus-visible>span,
+.footer-socials>a:focus-visible>span {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+/* ========================================
+     BACK TO TOP BUTTON
+  ======================================== */
+
+.footer-top-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: 15px;
+}
+
+.footer-back-top {
+    display: grid;
+    place-items: center;
+
+    width: clamp(55px, 6vw, 90px);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: var(--forest);
+    color: var(--sand);
+
+    font-size: 35px;
+
+    transition:
+        background 0.4s,
+        transform 0.5s var(--ease-out);
+}
+
+.footer-back-top>span {
+    transition: transform 0.4s var(--ease-out);
+}
+
+.footer-back-top:hover {
+    background: var(--purple-dark);
+    transform: translateY(-5px);
+}
+
+.footer-back-top:hover>span {
+    transform: translateY(-4px);
+}
+
+/* ========================================
+     COPYRIGHT
+  ======================================== */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-top: clamp(35px, 5vw, 65px);
+    padding-top: 25px;
+
+    border-top: 1px solid #193d2825;
+
+    color: #52634f;
+
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.footer-made-with {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.footer-made-with>span {
+    color: var(--purple-dark);
+
+    font-size: 19px;
+
+    animation: footer-star-spin 18s linear infinite;
+}
+
+@keyframes footer-star-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+     TABLET RESPONSIVENESS
+  ======================================== */
+
+@media (max-width: 850px) {
+    .footer-top {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 35px;
+    }
+
+    .footer-top-action {
+        align-items: flex-start;
+    }
+
+    .footer-bottom {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+/* ========================================
+     MOBILE RESPONSIVENESS
+  ======================================== */
+
+@media (max-width: 480px) {
+    .footer-top {
+        gap: 30px 20px;
+    }
+
+    .footer-identity {
+        grid-column: 1 / -1;
+    }
+
+    .footer-top-action {
+        grid-column: 1 / -1;
+
+        flex-direction: row;
+        align-items: center;
+
+        gap: 15px;
+    }
+
+    .footer-logo {
+        font-size: 75px;
+    }
+
+    .footer-back-top {
+        width: 50px;
+        font-size: 26px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ========================================
+     ACCESSIBILITY
+  ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footer *,
+    .footer *::before,
+    .footer *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

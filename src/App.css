@@ -1,0 +1,137 @@
+/* ========================================
+   WEBSITE FOUNDATION
+======================================== */
+
+.website {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+}
+
+.portfolio {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 0;
+}
+
+/* ========================================
+   LENIS SMOOTH SCROLLING
+======================================== */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ========================================
+   SECTION TRANSITIONS
+======================================== */
+
+.hero,
+.about,
+.skills,
+.projects,
+.services,
+.contact,
+.footer {
+  position: relative;
+}
+
+/* ========================================
+   NAVBAR VISIBILITY ON LIGHT BACKGROUNDS
+======================================== */
+
+.navbar-scrolled .nav-brand {
+  padding: 9px 14px;
+
+  background: var(--forest-dark);
+  color: var(--sand);
+
+  border: 1px solid rgba(232, 220, 196, 0.12);
+  border-radius: 14px;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.navbar-hidden:focus-within {
+  transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--purple-light);
+  outline-offset: 5px;
+}
+
+.about a:focus-visible,
+.projects a:focus-visible,
+.footer a:focus-visible,
+.projects button:focus-visible {
+  outline-color: var(--purple-dark);
+}
+
+/* ========================================
+   MOBILE IMPROVEMENTS
+======================================== */
+
+@media (max-width: 480px) {
+
+  .website,
+  .portfolio {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  .navbar-scrolled .nav-brand {
+    padding: 8px 12px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
