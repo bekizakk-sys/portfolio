@@ -576,7 +576,7 @@ function Hero({ ready = true }) {
                                 <div className="hero-portrait-frame">
 
                                     <img
-                                        src="/public/images/High-Contrast Portrait in a Quarter-Zip Sweater.png"
+                                        src="/images/High-Contrast Portrait in a Quarter-Zip Sweater.png"
                                         alt="Portrait of Bereket Nigatu"
                                         className="hero-portrait-image"
                                         loading="eager"

@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-import Preloader from "./components/preloader/preloader";
+import Preloader from "./components/preloader/Preloader";
 import Navbar from "./components/navbar/Navbar";
 import Hero from "./components/hero/Hero";
 import About from "./components/about/About";
